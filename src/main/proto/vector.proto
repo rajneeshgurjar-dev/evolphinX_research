@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.enterprise_search.grpc";
+option java_outer_classname = "VectorProto";
+
+service VectorIndexService {
+
+  rpc InsertVector (InsertVectorRequest)
+      returns (InsertVectorResponse);
+
+  rpc SearchVector (SearchVectorRequest)
+      returns (SearchVectorResponse);
+}
+
+// -------- Indexing --------
+
+message InsertVectorRequest {
+  repeated float embedding = 1;
+  string mongoCollection = 2;
+  string mongoId = 3;
+  string field = 4;
+}
+
+message InsertVectorResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// -------- Search --------
+
+message SearchVectorRequest {
+  repeated float embedding = 1;
+  string domain = 2;
+  int32 topK = 3;
+}
+
+message SearchHit {
+  string mongoCollection = 1;
+  string mongoId = 2;
+  string field = 3;
+  double score = 4;
+}
+
+message SearchVectorResponse {
+  repeated SearchHit hits = 1;
+}
